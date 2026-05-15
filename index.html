@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrainSync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oD2y4m4tFceJwG1LkA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/vis-network/styles/vis-network.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <div class="brand-mark">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+              <h1>BrainSync</h1>
+              <p>Visual idea linking</p>
+            </div>
+          </div>
+          <button id="newNoteBtn" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> New Note
+          </button>
+          <div class="sidebar-tools">
+            <div class="search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search ideas"
+                autocomplete="off"
+              />
+            </div>
+            <div class="sidebar-meta">
+              <span id="noteCount">0 notes</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-body" id="noteList"></div>
+      </aside>
+
+      <main class="editor">
+        <div class="editor-top">
+          <input
+            type="text"
+            id="noteTitle"
+            placeholder="Untitled idea"
+            autocomplete="off"
+          />
+        </div>
+        <div class="editor-links">
+          <label for="linkSelect">Linked ideas</label>
+          <select id="linkSelect" multiple aria-label="Linked ideas"></select>
+          <span class="help-text">Hold Ctrl or Cmd to select multiple links.</span>
+        </div>
+        <div class="editor-meta">
+          <span id="wordCount" class="meta-chip">0 words</span>
+          <span id="charCount" class="meta-chip">0 chars</span>
+          <span id="saveState" class="meta-chip">Not saved</span>
+        </div>
+        <div class="editor-body">
+          <textarea
+            id="noteContent"
+            placeholder="Write notes, raw markdown, or quick thoughts..."
+          ></textarea>
+        </div>
+        <div class="editor-actions">
+          <button id="saveNoteBtn" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> Save Idea
+          </button>
+          <button id="deleteNoteBtn" class="btn btn-danger">
+            <i class="fa-solid fa-trash"></i> Delete
+          </button>
+          <div id="statusMessage" class="status" aria-live="polite"></div>
+        </div>
+      </main>
+
+      <section class="graph">
+        <div class="graph-header">
+          <h2>Idea Map</h2>
+          <span class="graph-meta">Interactive graph view</span>
+          <div class="graph-controls">
+            <button id="graphFitBtn" class="btn btn-ghost">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Fit
+            </button>
+            <button id="graphStabilizeBtn" class="btn btn-ghost">
+              <i class="fa-solid fa-wave-square"></i> Stabilize
+            </button>
+          </div>
+        </div>
+        <div id="network" class="graph-canvas"></div>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
